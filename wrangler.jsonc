@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bodylens-ai",
+  "compatibility_date": "2026-12-30",
+  // Files only, no server code. Requests for these are free.
+  "assets": { "directory": "./dist" },
+  "workers_dev": true,
+  "preview_urls": false,
+  "send_metrics": false
+}

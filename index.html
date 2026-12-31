@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1413">
+  <meta name="description" content="A live camera anatomy tutor. Organs, muscles, nerves and tendons drawn over your own body, named and explained out loud.">
+  <title>BodyLens AI</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="/fonts/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body data-mode="idle">
+  <header>
+    <p id="brand">BodyLens AI</p>
+    <div id="views" class="seg" role="group" aria-label="View"></div>
+    <div id="tools">
+      <button id="camera" class="tool"><span data-icon="camera"></span><span class="txt">Use camera</span></button>
+      <button id="flip" class="tool" hidden><span data-icon="flip"></span><span class="txt">Switch camera</span></button>
+      <button id="pick" class="tool" data-pick><span data-icon="image"></span><span class="txt">Photo or video</span></button>
+      <button class="tool" data-help><span data-icon="help"></span><span class="txt">Help</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section id="intro">
+      <h1>See the anatomy inside your own body</h1>
+      <p class="lead">Stand back until your shoulders and elbows are in view, or hold one hand up close. Each part is named on the picture and explained out loud.</p>
+      <div class="row">
+        <button id="start" class="primary"><span data-icon="camera"></span>Start camera</button>
+        <button data-pick><span data-icon="image"></span>Use a photo or video</button>
+      </div>
+      <p id="notice" role="status"></p>
+      <p class="small">Video stays on this device. Nothing is saved or uploaded.</p>
+      <p class="small only-idle">No camera? Pick any part of the model to hear about it.</p>
+    </section>
+    <div id="frame">
+      <div id="stage">
+        <div id="view">
+          <video id="video" playsinline muted loop></video>
+          <img id="photo" alt="" hidden>
+          <canvas id="overlay"></canvas>
+        </div>
+        <svg id="leaders" aria-hidden="true"></svg>
+        <div id="labels"></div>
+        <div id="ring" aria-hidden="true" hidden></div>
+      </div>
+      <p id="status" role="status"></p>
+      <p id="flash" aria-hidden="true"></p>
+    </div>
+    <ul id="guide" aria-label="Hand signals">
+      <li data-gesture="point"><span data-icon="point"></span><span><b>Point</b> to pick a part</span></li>
+      <li data-gesture="palm"><span data-icon="palm"></span><span><b>Open palm</b> for the next layer</span></li>
+      <li data-gesture="thumb"><span data-icon="thumb"></span><span><b>Thumbs up</b> to hear more</span></li>
+      <li data-gesture="fist"><span data-icon="fist"></span><span><b>Fist</b> to stop the voice</span></li>
+    </ul>
+  </main>
+
+  <aside id="panel" aria-label="Parts and lessons">
+    <div id="layers" class="seg" role="group" aria-label="Layer"></div>
+    <div id="parts" role="group" aria-label="Parts"></div>
+    <section id="lesson" aria-labelledby="lesson-name" hidden>
+      <div class="bar">
+        <button id="close" class="ghost"><span data-icon="list"></span><span id="close-text"></span></button>
+        <button id="previous" class="ghost" aria-label="Previous part" title="Previous part"><span data-icon="previous"></span></button>
+        <button id="next" class="ghost" aria-label="Next part" title="Next part"><span data-icon="next"></span></button>
+      </div>
+      <h2><span class="dot" id="lesson-dot"></span><span id="lesson-name"></span></h2>
+      <p id="lesson-text"></p>
+      <div class="row acts">
+        <button id="more" class="primary">Tell me more</button>
+        <button id="again"><span id="again-icon"></span><span id="again-text"></span></button>
+        <button id="voice"><span id="voice-icon"></span><span id="voice-text"></span></button>
+      </div>
+      <p class="small">Source: <a id="lesson-source" target="_blank" rel="noopener"></a></p>
+    </section>
+    <p class="small note">For learning, not medical use. <button class="link" data-help>Model credits</button></p>
+  </aside>
+
+  <dialog id="help" aria-labelledby="help-title">
+    <div class="bar">
+      <h2 id="help-title">Help</h2>
+      <button id="help-close" class="ghost" aria-label="Close help"><span data-icon="close"></span></button>
+    </div>
+    <h3>Hand signals</h3>
+    <p>Hold each one still for about a second. They work on the live camera. In the hand close-up, signal with your other hand.</p>
+    <ul class="signals">
+      <li><span data-icon="point"></span><span><b>Point</b> at a part to pick it</span></li>
+      <li><span data-icon="palm"></span><span><b>Open palm</b> for the next layer</span></li>
+      <li><span data-icon="thumb"></span><span><b>Thumbs up</b> to hear more</span></li>
+      <li><span data-icon="fist"></span><span><b>Fist</b> to stop the voice</span></li>
+    </ul>
+    <h3>Keyboard</h3>
+    <dl>
+      <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Change part</dd></div>
+      <div><dt><kbd>N</kbd></dt><dd>Next layer</dd></div>
+      <div><dt><kbd>M</kbd></dt><dd>Tell me more</dd></div>
+      <div><dt><kbd>S</kbd></dt><dd>Stop the voice</dd></div>
+      <div><dt><kbd>Esc</kbd></dt><dd>Back to the list</dd></div>
+    </dl>
+    <h3>Tracking</h3>
+    <label class="check"><input id="points" type="checkbox"> Show the points the camera tracks</label>
+    <p class="small">Current speed: <output id="fps">camera off</output></p>
+    <h3>Model credits</h3>
+    <p class="small">An illustration fitted to the body, for learning, not medical use. Models, simplified: BodyParts3D, © The Database Center for Life Science, and lungs from the Human Reference Atlas (Browne and Schlehlein, <a href="https://doi.org/10.48539/HBM532.KLZD.394" target="_blank" rel="noopener">Lung, Male v1.4</a>), resized; both <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Left hands are the right one mirrored. Nerves, and the body view's tendons except the Achilles, are drawn by this project. Typeface: Atkinson Hyperlegible Next, SIL Open Font License. Icons: Phosphor, MIT License.</p>
+  </dialog>
+  <input id="file" type="file" accept="image/*,video/*" hidden>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
