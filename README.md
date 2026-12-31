@@ -146,7 +146,7 @@ tests/              Fitting, gestures, labels, parts and lessons
 ## Credits
 
 - Body and hand models, simplified: BodyParts3D, © The Database Center for Life Science, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Left hands are the right one mirrored.
-- Lungs, resized: Human Reference Atlas, Browne and Schlehlein, [Lung, Male v1.4](https://doi.org/10.48539/HBM532.KLZD.394), CC BY 4.0.
+- Lungs, resized: [Human Reference Atlas](https://humanatlas.io/3d-reference-library), Browne and Schlehlein, [Lung, Male v1.4](https://doi.org/10.48539/HBM532.KLZD.394), CC BY 4.0.
 - Lesson sources: [OpenStax Anatomy and Physiology 2e](https://openstax.org/details/books/anatomy-and-physiology-2e) and StatPearls.
 - Tracking: [MediaPipe](https://ai.google.dev/edge/mediapipe), Apache License 2.0.
 - Typeface: Atkinson Hyperlegible Next, SIL Open Font License. Icons: [Phosphor](https://phosphoricons.com), MIT License.
