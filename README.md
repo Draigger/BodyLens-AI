@@ -8,7 +8,7 @@
 
 > For learning, not medical use. This is an illustration fitted to the body. It cannot see anyone's real organs.
 
-**Contents:** [Features](#features) · [Screenshots](#screenshots) · [Controls](#controls) · [Tech stack](#tech-stack) · [How it works](#how-it-works) · [Run it](#run-it) · [Project structure](#project-structure) · [Known limits](#known-limits) · [Credits](#credits)
+**Contents:** [Features](#features) · [Screenshots](#screenshots) · [Controls](#controls) · [Tech stack](#tech-stack) · [The AI in it](#the-ai-in-it) · [How it works](#how-it-works) · [Run it](#run-it) · [Project structure](#project-structure) · [Known limits](#known-limits) · [Credits](#credits)
 
 ## Features
 
@@ -75,6 +75,18 @@ You can also click or tap a part in the picture. Hand signals work on the live c
 | Hosting | Cloudflare Workers static assets |
 
 There is no server code, database or account.
+
+## The AI in it
+
+BodyLens uses computer vision: pre-trained neural networks from Google's MediaPipe that run inside the browser.
+
+| AI part | What it does |
+|---|---|
+| **Body tracking** (MediaPipe Pose Landmarker) | Finds 33 points on your body in each camera frame, such as shoulders, elbows and knees |
+| **Hand tracking** (MediaPipe Gesture Recognizer) | Finds 21 points on each hand, so the bones and tendons follow your fingers |
+| **Gesture recognition** (same model) | Recognises open palm, thumbs up and fist. Pointing is worked out by the project's own code from the hand points |
+
+The anatomy is a 3D model fitted to those points, the lessons are written in advance, and the voice is the browser's own text-to-speech.
 
 ## How it works
 
